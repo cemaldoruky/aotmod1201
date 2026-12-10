@@ -1,6 +1,7 @@
 package com.doruk.aotmod.item;
 
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.SwordItem;
 import net.minecraft.item.ToolMaterials;
@@ -16,9 +17,9 @@ public class UltrahardBladeItem extends SwordItem {
     public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         double speed = attacker.getVelocity().length();
 
-        if (speed > 0.65) {
+        if (speed > 0.65 && attacker instanceof PlayerEntity player) {
             float momentumBonus = (float) (speed * 14.0);
-            target.damage(attacker.getDamageSources().playerAttack(attacker), momentumBonus);
+            target.damage(attacker.getDamageSources().playerAttack(player), momentumBonus);
 
             attacker.getWorld().playSound(null, target.getBlockPos(),
                     SoundEvents.ENTITY_PLAYER_ATTACK_CRIT,
